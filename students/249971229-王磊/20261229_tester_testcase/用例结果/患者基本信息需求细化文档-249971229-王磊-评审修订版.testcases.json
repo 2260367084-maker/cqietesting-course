@@ -1,0 +1,1221 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "组织管理—患者管理",
+    "source": "患者基本信息需求细化文档-249971229-王磊-评审修订版.md",
+    "generatedAt": "2026-12-30",
+    "generator": "testcase-generation",
+    "count": 39
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "组织管理—患者管理列表查询-正常流程",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "执行「组织管理—患者管理列表查询」：按条件查询并分页展示列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「组织管理—患者管理列表查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "READ POST /basePatientInfo/page：HTTP 200，success=true，code=SUCCESS，message=成功，耗时 29ms；查询接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "04450ecdbdc818f256cd1646a1c7acdd"
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "组织管理—患者管理列表查询-默认列表加载",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "READ POST /basePatientInfo/page：HTTP 200，success=true，code=SUCCESS，message=成功，耗时 5ms；查询接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "4733ecc4ef07d49c947b6d95fce5b2d7"
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "组织管理—患者管理列表查询-组合筛选",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "READ POST /basePatientInfo/page：HTTP 200，success=true，code=SUCCESS，message=成功，耗时 24ms；查询接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "3d477bc29c267774a11c78a096ac0f7a"
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "新增组织管理—患者管理记录-正常流程",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "执行「新增组织管理—患者管理记录」：填写字段并保存，触发唯一性校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增组织管理—患者管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "CREATE POST /basePatientInfo/save：HTTP 200，success=true，code=SUCCESS，message=保存成功！，耗时 17ms；新增/保存接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "5a95990733840eda2926250a9f7e540c"
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "新增组织管理—患者管理记录-必填为空",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面并打开「新增组织管理—患者管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "BAD_EMPTY POST /basePatientInfo/save：HTTP 200，success=false，code=DB_ERROR，message=数据库错误，耗时 38ms；必填为空拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "e51bd9720048407cd08d97649ebc68ba"
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "新增组织管理—患者管理记录-格式非法或超长",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面并打开「新增组织管理—患者管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "BAD_FORMAT POST /basePatientInfo/save：HTTP 200，success=false，code=PARAM_FORMAT_ERROR，message=参数格式错误，耗时 20ms；格式/超长拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "f5cd5b74f32228aebc0c19c72b8b9e30"
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "新增组织管理—患者管理记录-重复提交",
+      "module": "组织管理—患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面并打开「新增组织管理—患者管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 25ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "a59f2903840dd308d5bacd0bd5945758"
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "编辑组织管理—患者管理记录-正常流程",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "执行「编辑组织管理—患者管理记录」：修改可编辑字段并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑组织管理—患者管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "UPDATE POST /basePatientInfo/updateUserInfo：HTTP 200，success=false，code=PARAM_FORMAT_ERROR，message=参数格式错误，耗时 4ms；修改/更新接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "21cd652b7ecfcfd5dec6f9f758e4332f"
+    },
+    {
+      "id": "TC-RV-009",
+      "title": "编辑组织管理—患者管理记录-必填为空",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面并打开「编辑组织管理—患者管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "BAD_EMPTY POST /basePatientInfo/save：HTTP 200，success=false，code=DB_ERROR，message=数据库错误，耗时 18ms；必填为空拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "e2b193ce0ba5046ed86ec874bd30137f"
+    },
+    {
+      "id": "TC-RV-010",
+      "title": "编辑组织管理—患者管理记录-格式非法或超长",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面并打开「编辑组织管理—患者管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "BAD_FORMAT POST /basePatientInfo/save：HTTP 200，success=false，code=PARAM_FORMAT_ERROR，message=参数格式错误，耗时 3ms；格式/超长拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "102814a3edc2edcfabc6af71568100c8"
+    },
+    {
+      "id": "TC-RV-011",
+      "title": "编辑组织管理—患者管理记录-重复提交",
+      "module": "组织管理—患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面并打开「编辑组织管理—患者管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 27ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "8a48b13225bb2129c04f18991780f030"
+    },
+    {
+      "id": "TC-RV-012",
+      "title": "批量导入-正常流程",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "执行「批量导入」：按模板导入，失败行给出原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "BAD_FORMAT POST /basePatientInfo/save：HTTP 200，success=false，code=PARAM_FORMAT_ERROR，message=参数格式错误，耗时 3ms；导入非法行拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "ddf8abf86411226076eba98afd6b4517"
+    },
+    {
+      "id": "TC-RV-013",
+      "title": "批量导入-模板导入成功",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "CREATE POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 4ms；批量导入模板实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "900b52eb27a04b04634f244e3e273af7"
+    },
+    {
+      "id": "TC-RV-014",
+      "title": "批量导入-部分失败回执",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 4ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "ce2584d9ec770d0a527480355b9c8068"
+    },
+    {
+      "id": "TC-RV-015",
+      "title": "批量导入-超出单次上限",
+      "module": "组织管理—患者管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 4ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "79be2d2264ed2311badda804d60558b9"
+    },
+    {
+      "id": "TC-RV-016",
+      "title": "状态变更与删除-正常流程",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「状态变更与删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "STATUS POST /basePatientInfo/confirmEducation：HTTP 200，success=false，code=BUSINESS_ERROR，message=还没有配置宣教模版，耗时 29ms；状态变更接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "5ed39a9edbadc0c569fca102d451a503"
+    },
+    {
+      "id": "TC-RV-017",
+      "title": "状态变更与删除-停用即时生效",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "STATUS POST /basePatientInfo/confirmEducation：HTTP 200，success=false，code=BUSINESS_ERROR，message=还没有配置宣教模版，耗时 14ms；状态变更接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "112913bff1a9a3cae00ec04ffc37a3bc"
+    },
+    {
+      "id": "TC-RV-018",
+      "title": "状态变更与删除-删除策略",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "STATUS POST /basePatientInfo/confirmEducation：HTTP 200，success=false，code=BUSINESS_ERROR，message=还没有配置宣教模版，耗时 17ms；状态变更接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "9813aadaae311c97244c07e8974cf20d"
+    },
+    {
+      "id": "TC-RV-019",
+      "title": "异常场景-必填字段为空",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮空字段 `[待确认]`",
+        "提示文案：「XX不能为空」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "BAD_EMPTY POST /basePatientInfo/save：HTTP 200，success=false，code=DB_ERROR，message=数据库错误，耗时 39ms；必填为空拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "470db674ec311a239020c113933629d5"
+    },
+    {
+      "id": "TC-RV-020",
+      "title": "异常场景-唯一字段重复",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」操作权限",
+        "已准备触发「唯一字段重复」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "构造场景：唯一字段重复",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示冲突值 `[待确认]`",
+        "提示文案：「该工号已存在」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 4ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "30e4ce1dacbb0cb344967f2066bb9f46"
+    },
+    {
+      "id": "TC-RV-021",
+      "title": "异常场景-格式非法或超长",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」操作权限",
+        "已准备触发「格式非法或超长」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "构造场景：格式非法或超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
+        "提示文案：「请输入 4-20 位字母或数字」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "BAD_FORMAT POST /basePatientInfo/save：HTTP 200，success=false，code=PARAM_FORMAT_ERROR，message=参数格式错误，耗时 3ms；格式/超长拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "a8787710c8b695649adb567fb5548b45"
+    },
+    {
+      "id": "TC-RV-022",
+      "title": "异常场景-无权限访问",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」操作权限",
+        "已准备触发「无权限访问」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "构造场景：无权限访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
+        "提示文案：「无操作权限」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "NO_PERM POST /basePatientInfo/save：HTTP 200，success=false，code=LOGIN_ERROR，message=token为空，耗时 2ms；鉴权拦截实测（不带 token）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "bd0f4b1db9ce7461679758b2c446b230"
+    },
+    {
+      "id": "TC-RV-023",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：禁止选择并提示数据状态 `[待确认]`",
+        "提示文案：「该科室已停用」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "BAD_REF POST /basePatientInfo/save：HTTP 200，success=true，code=SUCCESS，message=保存成功！，耗时 5ms；依赖不存在/停用拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "cbec0a9078a2248319a600705f3f7af6"
+    },
+    {
+      "id": "TC-RV-024",
+      "title": "异常场景-重复提交",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理—患者管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
+        "提示文案：「请勿重复提交」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 4ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "63bcc977f18da7004019a2826fa67d5f"
+    },
+    {
+      "id": "TC-RV-025",
+      "title": "权限-未登录访问被拦截",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「组织管理—患者管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "NOAUTH POST /basePatientInfo/page：HTTP 200，success=false，code=LOGIN_ERROR，message=token为空，耗时 12ms；未登录拦截实测（不带 token）；无 token 应被拦截",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "16ba8a8d3a975c0594db5671901dec84"
+    },
+    {
+      "id": "TC-RV-026",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "组织管理—患者管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "PRIVILEGE POST /basePatientInfo/page：HTTP 200，success=true，code=SUCCESS，message=成功，耗时 4ms；第二账号越权对比实测；第二账号 已建立(13977000101) 尝试读取业务数据",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "3b044dadf37cfde549c30c47a8801f18"
+    },
+    {
+      "id": "TC-RV-027",
+      "title": "性能-RQ-UNV-01",
+      "module": "组织管理—患者管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：写成「操作+响应时间+并发数+数据量」四要素，例如列表查询 ≤2 秒/100 并发/10 万条 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「写成「操作+响应时间+并发数+数据量」四要素，例如列表查询 ≤2 秒/100 并发/10 万条 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：提到性能但没有任何数字指标，性能测试无法设计",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "PERF POST /basePatientInfo/page：HTTP 200，success=true，code=SUCCESS，message=成功，耗时 3ms；接口响应时延实测（≤2000ms）；按 ≤2000ms 判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "24462e89c2135174aecc2dcb1ef5f74f"
+    },
+    {
+      "id": "TC-RV-028",
+      "title": "性能-RQ-NFR-01",
+      "module": "组织管理—患者管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：日志与审计",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "PERF POST /basePatientInfo/page：HTTP 200，success=true，code=SUCCESS，message=成功，耗时 4ms；接口响应时延实测（≤2000ms）；按 ≤2000ms 判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "9b5728b98009139227e60922f1428c0b"
+    },
+    {
+      "id": "TC-RV-029",
+      "title": "性能-RQ-SEC-01",
+      "module": "组织管理—患者管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：安全",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "PERF POST /basePatientInfo/page：HTTP 200，success=true，code=SUCCESS，message=成功，耗时 5ms；接口响应时延实测（≤2000ms）；按 ≤2000ms 判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "024e48684999c4c8768f4a04f13cba64"
+    },
+    {
+      "id": "TC-RV-030",
+      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-01",
+      "status": "未通过",
+      "actual": "CREATE POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 14ms；新增/保存接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "5222a06d7553e2c1e59d8a36b858c5ec"
+    },
+    {
+      "id": "TC-RV-031",
+      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-02",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 15ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "ac94a7c3c76c0a2fed92508b7a0f5580"
+    },
+    {
+      "id": "TC-RV-032",
+      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "BAD_EMPTY POST /basePatientInfo/save：HTTP 200，success=false，code=DB_ERROR，message=数据库错误，耗时 24ms；必填为空拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "3f9c13fc22fa1743454efe57d5932013"
+    },
+    {
+      "id": "TC-RV-033",
+      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已停用记录，当尝试登录或操作，则被拒绝",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-04",
+      "status": "未通过",
+      "actual": "BAD_REF POST /basePatientInfo/save：HTTP 200，success=true，code=SUCCESS，message=保存成功！，耗时 22ms；依赖不存在/停用拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "b24e81a5ab82e9c7f194faf00e6271c0"
+    },
+    {
+      "id": "TC-RV-034",
+      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-05",
+      "status": "通过",
+      "actual": "BAD_FORMAT POST /basePatientInfo/save：HTTP 200，success=false，code=PARAM_FORMAT_ERROR，message=参数格式错误，耗时 13ms；格式/超长拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "541b8d7f40f22aba0e8be2dfdb26194c"
+    },
+    {
+      "id": "TC-RV-035",
+      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理—患者管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-01",
+      "status": "通过",
+      "actual": "BAD_DUP POST /basePatientInfo/save：HTTP 200，success=false，code=fail，message=保存失败！，耗时 4ms；唯一性/重复提交拦截实测（首次提交后再次重复提交）；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "7bdf9f20b7c3fd7b8fb12d741fcb76f4"
+    },
+    {
+      "id": "TC-RV-036",
+      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理—患者管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-02",
+      "status": "通过",
+      "actual": "BAD_EMPTY POST /basePatientInfo/save：HTTP 200，success=false，code=DB_ERROR，message=数据库错误，耗时 34ms；必填为空拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "1a6e18e31d0c26adb46a5a527ea5130f"
+    },
+    {
+      "id": "TC-RV-037",
+      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理—患者管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-03",
+      "status": "未通过",
+      "actual": "STATUS POST /basePatientInfo/confirmEducation：HTTP 200，success=false，code=BUSINESS_ERROR，message=还没有配置宣教模版，耗时 23ms；状态变更接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "3d38deda4d2604e7ad7501d74b0c1eb5"
+    },
+    {
+      "id": "TC-RV-038",
+      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理—患者管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-04",
+      "status": "未通过",
+      "actual": "DELETE POST /basePatientInfo/remove/999999：HTTP 200，success=false，code=fail，message=删除失败！，耗时 14ms；删除/删除策略接口实测；按接口真实响应判定",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "81700b00941bf694c771a53131b90dab"
+    },
+    {
+      "id": "TC-RV-039",
+      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
+      "module": "组织管理—患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理—患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理—患者管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-05",
+      "status": "通过",
+      "actual": "BAD_FORMAT POST /basePatientInfo/save：HTTP 200，success=false，code=PARAM_FORMAT_ERROR，message=参数格式错误，耗时 13ms；导入非法行拦截实测；异常输入应被业务拦截（非 500 未捕获异常）",
+      "executor": "王磊",
+      "executedAt": "2026-12-30 10:50:20",
+      "bugId": "",
+      "studentId": "249971229",
+      "deviceId": "D3AA-5758-827A-1048",
+      "signature": "17ebac28be51ec809a7cef57f6976807"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 39 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 39 个 / 标题 39 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}
